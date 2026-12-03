@@ -56,12 +56,14 @@ interclasse-senac-2026/
 ### Opção 1: Via XAMPP / WampServer
 1. Copie a pasta `interclasse-senac-2026` para a pasta raiz do seu servidor web (ex: `htdocs` no XAMPP ou `www` no WAMP).
 2. Abra o **phpMyAdmin** (geralmente em `http://localhost/phpmyadmin`).
-3. Vá em **Importar** e selecione o arquivo `schema.sql` (ele criará a base `interclasse_senac` com todas as tabelas e dados de teste).
+3. Vá em **Importar** e selecione o arquivo `schema.sql` (ele criará a base `interclasse_senac` com todas as tabelas e dados de teste). O script recria as tabelas e os dados de demonstração; faça backup antes de reimportá-lo.
 4. Se necessário, ajuste as credenciais de usuário/senha em `db.php` (o padrão é usuário `root` e senha vazia).
 5. Acesse no navegador:
    ```text
    http://localhost/interclasse-senac-2026/
    ```
+
+Se você já tem uma base de uma versão anterior, faça backup e importe `migrar_login.sql` pelo phpMyAdmin. Essa migração cria os campos e tabelas que faltam e corrige os acessos de teste sem apagar equipes, partidas ou denúncias. Não reimporte `schema.sql` sobre uma base com dados que queira preservar: ele recria as tabelas.
 
 ### Opção 2: Via Terminal com PHP Built-in Server
 1. Certifique-se de que o serviço MySQL está em execução e importe o `schema.sql`:
@@ -80,7 +82,7 @@ interclasse-senac-2026/
 ---
 
 ## Acesso de Desenvolvimento
-As contas seed são apenas para desenvolvimento local. Somente Lucas fica ativo como exemplo de aluno; os demais alunos seed ficam desativados. Não publique dados seed nem use credenciais compartilhadas em uma instalação real. Crie usuários com senhas únicas de pelo menos 12 caracteres.
+As contas seed são apenas para desenvolvimento local. O aluno `lucas@senac.br`, o professor `professor@senac.br` e o administrador `admin@senac.br` são as contas de teste habilitadas; os outros alunos seed ficam desativados. Troque as senhas de demonstração antes de qualquer uso fora do ambiente local. Crie senhas exclusivas com pelo menos 12 caracteres.
 
 ---
 

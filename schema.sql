@@ -11,12 +11,17 @@ USE `interclasse_senac`;
 -- --------------------------------------------------------
 -- 1. Tabela: usuarios
 -- --------------------------------------------------------
+-- Este script recria as tabelas e os dados de demonstração. Faça backup antes de reimportá-lo.
+SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `denuncias`;
+DROP TABLE IF EXISTS `partida_pontos_historico`;
+DROP TABLE IF EXISTS `equipe_pontos_extras`;
 DROP TABLE IF EXISTS `partidas`;
 DROP TABLE IF EXISTS `login_attempts`;
 DROP TABLE IF EXISTS `pontuacao_modalidades`;
 DROP TABLE IF EXISTS `equipes`;
 DROP TABLE IF EXISTS `usuarios`;
+SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE `usuarios` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -123,19 +128,19 @@ CREATE TABLE IF NOT EXISTS `equipe_pontos_extras` (
 
 -- ========================================================
 -- CARGA DE DADOS INICIAIS (SEED DATA)
--- Contas locais com senhas aleatórias; redefina-as no painel após a configuração.
+-- Contas de demonstração. Troque as senhas antes de usar fora de ambiente de teste.
 -- ========================================================
 
 -- Usuários de teste (Aluno, Professor e Administrador)
 INSERT INTO `usuarios` (`id`, `nome`, `email`, `senha`, `turma`, `tipo`, `responsavel`) VALUES
-(1, 'Coordenação Esportiva', 'admin@senac.br', '$2y$10$irLmqg0B1Q0cCZt16Guysezz.3PppiEwPDfIcYTBrbGvyR1ualNxu', 'Administração', 'admin', 'Diretoria Senac'),
-(2, 'Lucas Silva (Athena)', 'lucas@senac.br', '$2y$10$q4az7VZKeAEFg2dS09hMGujueBQ8zPSzCwHI5/QYGlgPWc1secmK6', 'Athena 3º TI', 'aluno', 'Prof. Marcos'),
+(1, 'Coordenação Esportiva', 'admin@senac.br', '$2y$10$J1NNXh9WBjJqbzro10G/JuwjhUWHKyJNmQoMEVXfKQ13VlA6lnik2', 'Administração', 'admin', 'Diretoria Senac'),
+(2, 'Lucas Silva (Athena)', 'lucas@senac.br', '$2y$10$J4Jmq8tdaRl3INlXjsMK2OyR.T4Md.IjqU.Q1ZdnaSlWZjZ.cHQ0m', 'Athena 3º TI', 'aluno', 'Prof. Marcos'),
 (3, 'Mariana Costa (Fênix)', 'mariana@senac.br', '$2y$10$.TVvhWgKYPUwtKSKnyJSa.9A0ua0rI5zIsPS2Q0Ke7DC/AP0gcVRe', 'Ordem da Fênix 3º Multimídia', 'aluno', 'Prof. Vanessa'),
 (4, 'Gabriel Souza (Kairos)', 'gabriel@senac.br', '$2y$10$STE.MnDqzeQvhxwFDlblv..kwm/OU6P1568YnqhohCUX88DmTtdyi', 'Kairos 2º TI', 'aluno', 'Prof. Juliana'),
 (5, 'Beatriz Lima (Odisseia)', 'beatriz@senac.br', '$2y$10$pdumjSevDBjxwepx76P8v.SgF6BH7z6GmeulcxaN2FZ3OOweJunCa', 'Odisseia 2º Multimídia', 'aluno', 'Prof. Rogério'),
 (6, 'Matheus Rocha (Valhalla)', 'matheus@senac.br', '$2y$10$LHTY3VwDlacvPZXm4L2Yx.JBMKGZt2w19jtZM5u6Fjqvnxdl.Knou', 'Valhalla 1º TI', 'aluno', 'Prof. Carlos'),
 (7, 'Camila Santos (Odin)', 'camila@senac.br', '$2y$10$U9UKOAQTeq/lmXAmwUiW1uMk96.dmW5VGelfNhBO7lZ65JOkTmrvi', 'Odin 1º Multimídia', 'aluno', 'Prof. Helena'),
-(8, 'Prof. Carlos Eduardo', 'professor@senac.br', '$2y$10$1pxqyBIMdArlvQV4xuVzpuedfzLJpFFsQnBXepCohdSv5ArR3pL8O', 'Corpo Docente', 'professor', 'Coordenação Pedagógica');
+(8, 'Prof. Carlos Eduardo', 'professor@senac.br', '$2y$10$A5RT5.kfVqBCK0R7c76xR.59qj3vooxUGbmETZiJ.SuEAQSzi2B1y', 'Corpo Docente', 'professor', 'Coordenação Pedagógica');
 
 -- Apenas Lucas fica habilitado como conta de exemplo para alunos.
 UPDATE `usuarios` SET `ativo` = 0 WHERE `tipo` = 'aluno' AND `email` <> 'lucas@senac.br';

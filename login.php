@@ -12,8 +12,10 @@ unset($_SESSION['flash_error']);
 
 // Processamento do Formulário de Login
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $senha = (string)($_POST['senha'] ?? '');
+    $emailInput = $_POST['email'] ?? '';
+    $senhaInput = $_POST['senha'] ?? '';
+    $email = is_string($emailInput) ? trim($emailInput) : '';
+    $senha = is_string($senhaInput) ? $senhaInput : '';
 
     if (empty($email) || empty($senha)) {
         $erro = 'Por favor, preencha todos os campos.';
