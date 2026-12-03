@@ -1,0 +1,9 @@
+# Configuração local e segredos
+.env
+.env.*
+!.env.example
+
+# Arquivos temporários e relatórios gerados
+/tmp/
+/output/
+*.log
